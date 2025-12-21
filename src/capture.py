@@ -84,16 +84,38 @@ def save_to_wav(path: str = LogsConfig.LOG_RECORD_PATH) -> None:
 
 
 def setup_capture() -> None:
+    """Настраивает и запускает систему захвата аудио с коллектором."""
     config = load_interface_config()
+
+    if not config:
+        print("Error: No audio interface configured. Use 'whirr mics set <index>' first.")
+        return
+
     device_id = config["interface_id"]
-    input_queues, result_queue, processes = setup_broker()
-    
+
+    # Используем новую функцию с коллектором
+    from broker import setup_broker_with_collector, stop_channel_processes
+    input_queues, result_queue, processes, collector = setup_broker_with_collector()
+
+    print(f"System initialized:")
+    print(f"   - Audio device: {device_id}")
+    print(f"   - Channels: {len(input_queues)}")
+    print(f"   - Collector: running")
+
     try:
         stream = init_stream(device_id)
+        print(f"Recording started on device {device_id}")
+        print("   Press Ctrl+C to stop...")
         record_continously(stream, input_queues, result_queue)
     except RuntimeError as e:
-        print(e)
+        print(f"Audio stream error: {e}")
         return None
+    except KeyboardInterrupt:
+        print("\nStopping recording...")
     finally:
-        # Остановка процессов при завершении
+        # Корректно останавливаем коллектор и процессы
+        print("Stopping system components...")
+        if collector:
+            collector.stop()
         stop_channel_processes(processes, input_queues)
+        print("System stopped cleanly")
