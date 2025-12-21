@@ -1,4 +1,5 @@
-import importlib.metadata
-
-
-__version__ = importlib.metadata.version("whirr")
+try:
+    import importlib.metadata
+    __version__ = importlib.metadata.version("whirr")
+except importlib.metadata.PackageNotFoundError:
+    __version__ = "0.0.1"
