@@ -31,3 +31,11 @@ class LogsConfig:
     LOG_CONFIG_PATH: str = "src/log_config.json"
     LOG_RECORD_PATH: str = "logs/record.log.wav"
     LOGS_DIR_PATH: Path = Path("logs")
+
+
+@dataclass(frozen=True)
+class CollectorConfig:
+    """Конфигурация модуля коллектора."""
+    CHANNELS_COUNT: int = 8
+    SYNC_TIMEOUT: float = 2.0
+    COLLECT_LOGGER: str = "model.collect"
