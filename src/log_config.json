@@ -72,6 +72,13 @@
             ],
             "propagate": false
         },
+        "model.collect": {
+            "level": "DEBUG",
+            "handlers": [
+                "model_queue"
+            ],
+            "propagate": false
+        },
         "model.channel": {
             "level": "DEBUG",
             "handlers": [
@@ -80,4 +87,4 @@
             "propagate": false
         }
     }
-}    
+}
